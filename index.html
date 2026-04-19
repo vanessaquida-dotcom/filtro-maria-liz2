@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Filtro Maria Liz</title>
+<style>
+body { margin: 0; overflow: hidden; }
+video, img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<video id="video" autoplay></video>
+<img src="moldura.png">
+
+<script>
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+  document.getElementById('video').srcObject = stream;
+});
+</script>
+
+</body>
+</html>
